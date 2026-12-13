@@ -551,3 +551,181 @@ body {
   max-width: 90vw;
   text-align: center;
 }
+/* ===== 1. 모든 모바일 기기 헤더 줄바꿈/세로 꺾임 방지 ===== */
+.header-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: clamp(0.95rem, 4.2vw, 1.18rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.theme-pill {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--surface-elevated);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.header-actions .btn,
+.header-actions .icon-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.date-weather-bar {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-sub);
+}
+
+.date-weather-bar button,
+.weather-chip {
+  white-space: nowrap;
+}
+
+/* ===== 2. 시즌별 동적 배경 레이어 (터치 방해 없음) ===== */
+.app-shell {
+  position: relative;
+  z-index: 1;
+}
+
+.dynamic-bg-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bg-particle {
+  position: absolute;
+  top: -10%;
+  user-select: none;
+  opacity: 0.72;
+  animation-name: particleFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.bg-particle.summer-bubble {
+  top: auto;
+  bottom: -10%;
+  animation-name: particleRise;
+}
+
+.bg-particle.minimal-orb {
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.22), transparent 70%);
+  animation-name: particleFloat;
+  animation-timing-function: ease-in-out;
+}
+
+@keyframes particleFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.8;
+  }
+  88% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(var(--drift, 28px), 112vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes particleRise {
+  0% {
+    transform: translate3d(0, 10vh, 0) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.65;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(var(--drift, -24px), -112vh, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes particleFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(var(--drift, 20px), -28px, 0) scale(1.18);
+    opacity: 0.7;
+  }
+}
+
+/* 크리스마스 산타 썰매 비행 애니메이션 */
+.santa-flyer {
+  position: fixed;
+  top: calc(68px + var(--safe-top));
+  left: -180px;
+  z-index: 2;
+  pointer-events: none;
+  font-size: 1.45rem;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.4));
+  animation: santaAcross 18s linear infinite;
+  white-space: nowrap;
+}
+
+@keyframes santaAcross {
+  0% {
+    transform: translate3d(-40px, 0, 0) rotate(-3deg);
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate3d(calc(50vw + 60px), -14px, 0) rotate(2deg);
+  }
+  92% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translate3d(calc(100vw + 220px), 4px, 0) rotate(-2deg);
+    opacity: 0;
+  }
+}
