@@ -1,0 +1,16 @@
+{
+  "name": "Moment Log - 감정 & 일상 기록",
+  "short_name": "Moment Log",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0f241d",
+  "theme_color": "#0f241d",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
